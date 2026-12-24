@@ -19,6 +19,7 @@
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu?.setAttribute('aria-hidden', String(!open));
+    if (menu) menu.inert = !open; // no focus in the menu while it fades out
   };
   toggle?.addEventListener('click', () => {
     const open = !menu.classList.contains('is-open');
