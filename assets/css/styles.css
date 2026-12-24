@@ -337,10 +337,12 @@ h1,h2,h3,h4 {
     transform: translateX(-50%) translateY(-10px);
     opacity: 0;
     pointer-events: none;
-    transition: transform .25s var(--ease), opacity .2s var(--ease);
+    /* Hidden, not just transparent: keyboard focus must skip the closed menu. The delay lets it fade out first. */
+    visibility: hidden;
+    transition: transform .25s var(--ease), opacity .2s var(--ease), visibility 0s .25s;
     z-index: 60;
   }
-  .mobile-menu.is-open { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
+  .mobile-menu.is-open { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 0s; }
   .mobile-menu a { display: flex; align-items: center; min-height: 48px; padding: 12px 28px; border-radius: 12px; font-size: 17px; font-weight: 500; }
   .mobile-menu a:hover,
   .mobile-menu a:focus-visible { background: var(--bg-soft); outline: none; }
